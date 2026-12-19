@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Crea tu composición</title>
+<style>body{margin:0;padding:3vw;background:#2D4A3F}</style></head>
+<body>
+<div id="mdr">
+  <div class="l">
+    <h3>Crea tu composición</h3>
+    <p>Elige un color y toca un rectángulo.</p>
+    <div class="pal"></div>
+    <button class="b" data-a="lay">Otra distribución</button><button class="b" data-a="clr">Borrar</button>
+  </div>
+  <div class="cv"></div>
+</div>
+<style>
+#mdr{container-type:inline-size;display:flex;gap:4cqw;align-items:center;justify-content:center;width:100%;font-family:"Patrick Hand","Comic Sans MS",cursive;color:#F5F1D0}
+#mdr *{box-sizing:border-box}
+#mdr .l{width:40cqw}
+#mdr h3{margin:0 0 1.5cqw;font-size:5cqw;color:#F3EE8B;font-weight:900}
+#mdr p{margin:0;font-size:3cqw}
+#mdr .pal{display:flex;gap:1.6cqw;margin:2cqw 0}
+#mdr .c{width:7cqw;height:7cqw;border-radius:50%;border:.5cqw solid #fff6;cursor:pointer;padding:0}
+#mdr .c.s{border-color:#F3EE8B;transform:scale(1.15)}
+#mdr .b{font:inherit;font-size:2.8cqw;color:#F5F1D0;background:none;border:.3cqw dashed #F5F1D0;border-radius:1cqw;padding:.8cqw 2cqw;margin:.6cqw .8cqw 0 0;cursor:pointer}
+#mdr .cv{position:relative;width:44cqw;aspect-ratio:1;background:#111;flex:none}
+#mdr .cv span{position:absolute;cursor:pointer}
+#mdr .cv span:hover{outline:.4cqw solid #F08A5D;z-index:2}
+</style>
+<script>
+(function(){
+var R=document.getElementById("mdr"),cv=R.querySelector(".cv"),pal=R.querySelector(".pal"),col="#D7261E",li=0,ac=null;
+var L=[[[2,2,40,44],[46,2,52,26],[46,32,24,14],[74,32,24,14],[2,50,26,48],[32,50,66,22],[32,76,32,22],[68,76,30,22]],
+[[2,2,28,30],[34,2,64,30],[2,36,28,62],[34,36,36,28],[74,36,24,28],[34,68,18,30],[56,68,42,30]],
+[[2,2,66,20],[72,2,26,44],[2,26,30,32],[36,26,32,32],[2,62,30,36],[36,62,62,14],[36,80,62,18],[72,50,26,8]]];
+function tone(f,t){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.14,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+.4);o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.45)}catch(e){}}
+function draw(){cv.innerHTML="";L[li].forEach(function(r){var s=document.createElement("span");s.style.cssText="left:"+r[0]+"%;top:"+r[1]+"%;width:"+r[2]+"%;height:"+r[3]+"%;background:#F6F3EA";s.onclick=function(){s.style.background=col;tone(784,0);tone(1175,.07)};cv.appendChild(s)})}
+[["#D7261E","Rojo"],["#FFD500","Amarillo"],["#1F4BA8","Azul"],["#F6F3EA","Blanco"]].forEach(function(c,i){var b=document.createElement("button");b.className="c"+(i?"":" s");b.style.background=c[0];b.setAttribute("aria-label",c[1]);
+  b.onclick=function(){col=c[0];[].forEach.call(pal.children,function(x){x.classList.remove("s")});b.classList.add("s")};pal.appendChild(b)});
+R.querySelector('[data-a="lay"]').onclick=function(){li=(li+1)%L.length;draw()};
+R.querySelector('[data-a="clr"]').onclick=draw;
+draw();
+})();
+</script>
+</body></html>
